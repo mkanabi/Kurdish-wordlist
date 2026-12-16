@@ -1,38 +1,79 @@
-# Kurdish Wordlist
+# Kurdish Wordlist · لیستی وشەی کوردی
 
-Welcome to the Kurdish Wordlist repository! This repository is a continuous work in progress dedicated to the collection, categorization, and filtering of Kurdish words. It aims to provide developers with a comprehensive resource of Kurdish language data that they can utilize in their projects.
+**About 12,000 Kurdish (Sorani) words in plain text files, sorted by length and by topic.**
 
-## About the Wordlist
+Free to use in games, spell checkers, keyboards, language-learning apps and NLP projects. Each file has one word per line, in Arabic-based Kurdish script, UTF-8.
 
-The Kurdish Wordlist is an ongoing project where I am actively collecting and curating a diverse range of Kurdish words. The wordlist includes words from various Kurdish dialects and covers different parts of speech, including nouns, verbs, adjectives, adverbs, and more. The primary objective is to create a valuable linguistic resource for developers and researchers interested in the Kurdish language.
+## What's inside
 
-## Contributions
+### By length
 
-Contributions to the Kurdish Wordlist are highly encouraged and appreciated. If you have additional Kurdish words or improvements to existing entries, please feel free to submit a pull request. By contributing, you help enrich the wordlist and make it more useful for the community.
+| File | Words |
+| --- | ---: |
+| `3_letter_words.txt` | 933 |
+| `4_letter_words.txt` | 1,779 |
+| `5_letter_words.txt` | 2,051 |
+| `6_letter_words.txt` | 2,012 |
+| `7_letter_words.txt` | 1,559 |
+| `8_letter_words.txt` | 995 |
+| `9_letter_words.txt` | 569 |
+| `10_letter_words.txt` | 279 |
+| `11_letter_words.txt` | 117 |
+| `12_letter_words.txt` | 69 |
+| `13_letter_words.txt` | 29 |
+| `14_letter_words.txt` | 16 |
+| `16_letter_words.txt` | 3 |
+| `18_letter_words.txt` | 1 |
+
+### By topic
+
+| File | Words |
+| --- | ---: |
+| `Animal Names.txt` | 325 |
+| `Bird Names.txt` | 178 |
+| `Farm Animals.txt` | 29 |
+| `Country Names.txt` | 193 |
+| `Currencies.txt` | 155 |
+| `Emotions.txt` | 433 |
+| `Fruit Names.txt` | 34 |
+| `Vegtables Names.txt` | 33 |
+| `Herbs and Spices Names.txt` | 35 |
+| `Plants Names.txt` | 47 |
+| `School Related Words.txt` | 104 |
+| `Summer Olympic Sports.txt` | 58 |
+| `Winter Olympic Sports.txt` | 12 |
 
 ## Usage
 
-The Kurdish Wordlist can be utilized in a variety of projects, including natural language processing (NLP), machine learning, language learning applications, and more. Developers can leverage the wordlist for tasks such as text analysis, language generation, spell checking, and vocabulary enrichment. Please refer to the license section below for the terms of use.
+Download a single file, or clone the whole repo:
 
-## License
+```bash
+git clone https://github.com/mkanabi/Kurdish-wordlist.git
+```
 
-The Kurdish Wordlist is licensed under [INSERT LICENSE HERE]. Please review the license file for detailed information on the permitted use, redistribution, and attribution requirements.
+Read a list in Python:
 
-## Disclaimer
+```python
+with open("5_letter_words.txt", encoding="utf-8") as f:
+    words = [line.strip() for line in f if line.strip()]
+```
 
-While efforts have been made to ensure the accuracy and correctness of the wordlist, please note that linguistic variations and dialectal differences may exist. The wordlist is intended to serve as a general resource and should be used with caution, considering the context and specific linguistic requirements.
+Or in JavaScript:
 
+```js
+const words = (await fetch(
+  "https://raw.githubusercontent.com/mkanabi/Kurdish-wordlist/main/5_letter_words.txt"
+).then(r => r.text())).split("\n").map(w => w.trim()).filter(Boolean);
+```
 
-## Game: Wishasaz
+Letter counts are counted in Kurdish letters, so a word like `ڕۆژ` counts as 3.
 
-I have also created a game called Wishasaz using the Kurdish Wordlist. Wishasaz is a word-based game where players have to guess and arrange letters to form valid Kurdish words. It's a fun and educational game that can help improve vocabulary and language skills.
+## Contributing
 
-You can play the game [here](https://kanabi.me/wishasaz/play.html).
+The list is a work in progress, and help is welcome:
 
-Feel free to check it out and enjoy playing with the words from the Kurdish Wordlist!
+- Add missing words, or a new topic file.
+- Fix spelling mistakes, or remove words that don't belong.
+- Keep one word per line, UTF-8, with no extra spaces.
 
-## Contact
-
-If you have any questions, suggestions, or feedback regarding the Kurdish Wordlist, please feel free to reach out to me [via email](mkanabi@protonmail.com).
-
-Thank you for your interest in the Kurdish Wordlist project!
+Open a pull request, or an issue if you'd rather just send a list of words.
